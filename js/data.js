@@ -150,8 +150,11 @@ const PRODUCTS = [
     volume: "Bottle 330 ml", price: 130 },
 
   // ---- Beer San Miguel Light (imported) ----
-  { id: "id_sanmig", name: "Beer San Miguel Light", cat: "beer", origin: "intl", img: "img/sanmig.jpg",
-    volume: "Bottle 330 ml", price: 95 },
+  { id: "id_sanmig", name: "Beer San Mig Light", cat: "beer", origin: "intl", img: "img/sanmig.jpg",
+    variants: [
+      { pack: "Can",    img: "img/sanmig.jpg",    sizes: [ { ml: "330 ml", price: 95 } ] },
+      { pack: "Bottle", img: "img/sanmig_big_bottle.png", sizes: [ { ml: "620 ml", price: 140 } ] },
+    ] },
 
   // ---- Beer Heineken (imported) ----
   { id: "id_heineken", name: "Beer Heineken", cat: "beer", origin: "intl", img: "img/heineken.jpg",
@@ -426,21 +429,82 @@ const PRODUCTS = [
       { pack: "Bottle", sizes: [ { ml: "350 ml", price: 300 }, { ml: "700 ml", price: 530 }, { ml: "1000 ml", price: 800 } ] },
     ] },
   // ---- Beer Budweiser ----
-  { id: "id_beer_budweiser_bottle", name: "Beer Budweiser Bottle", cat: "beer", origin: "intl", img: "img/beer-budweiser.webp",
+  { id: "id_beer_budweiser", name: "Beer Budweiser", cat: "beer", origin: "intl", img: "img/beer-budweiser.webp",
     variants: [
-      { pack: "Bottle", sizes: [ { ml: "330 ml", price: 89 }, { ml: "620 ml", price: 145 } ] },
-    ] },
-  { id: "id_beer_budweiser_can", name: "Beer Budweiser Can", cat: "beer", origin: "intl", img: "img/beer-budweiser-can.webp",
-    variants: [
-      { pack: "Can", sizes: [ { ml: "330 ml", price: 89 }, { ml: "500 ml", price: 130 } ] },
+      { pack: "Can",    img: "img/beer-budweiser-can.webp", sizes: [ { ml: "330 ml", price: 89 }, { ml: "500 ml", price: 130 } ] },
+      { pack: "Bottle", img: "img/beer-budweiser.webp", sizes: [ { ml: "330 ml", price: 89 }, { ml: "620 ml", price: 145 } ] },
     ] },
   // ---- Beer Asahi ----
-  { id: "id_beer_asahi_bottle", name: "Beer Asahi Bottle", cat: "beer", origin: "intl", img: "img/beer-asahi.png",
+  { id: "id_beer_asahi", name: "Beer Asahi", cat: "beer", origin: "intl", img: "img/beer-asahi.png",
     variants: [
-      { pack: "Bottle", sizes: [ { ml: "330 ml", price: 100 }, { ml: "620 ml", price: 150 } ] },
+      { pack: "Can",    img: "img/beer-asahi-can.png", sizes: [ { ml: "490 ml", price: 115 } ] },
+      { pack: "Bottle", img: "img/beer-asahi.png", sizes: [ { ml: "330 ml", price: 100 }, { ml: "620 ml", price: 150 } ] },
     ] },
-  { id: "id_beer_asahi_can", name: "Beer Asahi Can", cat: "beer", origin: "intl", img: "img/beer-asahi-can.png",
+  // ---- Nicotine ----
+  { id: "id_nic_camel", name: "Cigarettes Camel", cat: "nicotine", img: "img/cigarettes-camel.png",
     variants: [
-      { pack: "Can", sizes: [ { ml: "490 ml", price: 115 } ] },
+      { pack: "Blue",    sizes: [ { ml: "Pack", price: 150 } ] },
+      { pack: "Green",   sizes: [ { ml: "Pack", price: 150 } ] },
+      { pack: "Yellow",  sizes: [ { ml: "Pack", price: 150 } ] },
+      { pack: "Purple",  sizes: [ { ml: "Pack", price: 150 } ] },
+    ] },
+  { id: "id_nic_landm", name: "Cigarettes L&M", cat: "nicotine", img: "img/cigarettes-landm.png",
+    variants: [
+      { pack: "Blue",    sizes: [ { ml: "Pack", price: 150 } ] },
+      { pack: "Green",   sizes: [ { ml: "Pack", price: 150 } ] },
+      { pack: "Red",     sizes: [ { ml: "Pack", price: 150 } ] },
+      { pack: "Purple",  sizes: [ { ml: "Pack", price: 150 } ] },
+    ] },
+  { id: "id_nic_marlboro", name: "Cigarettes Marlboro", cat: "nicotine", img: "img/cigarettes-marlboro.png",
+    variants: [
+      { pack: "Red",    sizes: [ { ml: "Pack", price: 300 } ] },
+      { pack: "Green",  sizes: [ { ml: "Pack", price: 300 } ] },
+      { pack: "Gold",   sizes: [ { ml: "Pack", price: 300 } ] },
+      { pack: "Black",  sizes: [ { ml: "Pack", price: 300 } ] },
+      { pack: "Silver", sizes: [ { ml: "Pack", price: 300 } ] },
+    ] },
+  // ---- Mixers & Snacks ----
+  { id: "id_mix_monster_zero_ultra", name: "White Monster Zero Ultra", cat: "mixers", img: "img/monster-zero-sugar.png",
+    volume: "Can 320ml", price: 120 },
+  { id: "id_mix_monster_energy", name: "Monster Energy", cat: "mixers", img: "img/monster-energy.png",
+    volume: "Can 320ml ", price: 120 },
+  { id: "id_mix_pringles", name: "Pringles", cat: "mixers", img: "img/chips-pringles.png",
+    variants: [
+      { pack: "Can", sizes: [ { ml: "S", price: 40 }, { ml: "L", price: 100 } ] },
+    ] },
+  { id: "id_mix_tipco_juice", name: "Tipco Fruit Juice", cat: "mixers", img: "img/juice-1l.png",
+    volume: "Bottle 1L", price: 140 },
+  { id: "id_mix_redbull", name: "Red Bull", cat: "mixers", img: "img/redbull-025l.png",
+    volume: "Can 250ml", price: 120 },
+  { id: "id_mix_lay_chips", name: "Lay Chips", cat: "mixers", img: "img/chips-lays.png",
+    variants: [
+      { pack: "M", sizes: [ { ml: "bag", price: 30 } ] },
+      { pack: "L", sizes: [ { ml: "bag", price: 50 } ] },
+      { pack: "XL", sizes: [ { ml: "bag", price: 90 } ] },
+    ] },
+  { id: "id_mix_schweppes_lime", name: "Schweppes Lime Soda", cat: "mixers", img: "img/schweppesLimeSoda.webp",
+    volume: "Can 325ml", price: 30 },
+  { id: "id_mix_aw_rootbeer", name: "A&W Root Beer", cat: "mixers", img: "img/aw_rootbeer_.jpg",
+    volume: "Can 330ml", price: 30 },
+  { id: "id_mix_coca_cola", name: "Coca Cola", cat: "mixers", img: "img/can_coca_cola.jpg",
+    variants: [
+      { pack: "Can", sizes: [ { ml: "325 ml", price: 30 } ] },
+    ] },
+  { id: "id_mix_coca_cola_zero", name: "Coca Cola Zero", cat: "mixers", img: "img/can_coca_cola_zero.jpg",
+    variants: [
+      { pack: "Can", sizes: [ { ml: "325 ml", price: 30 } ] },
+    ] },
+  { id: "id_mix_sprite", name: "Sprite", cat: "mixers", img: "img/sprite_can.png",
+    variants: [
+      { pack: "Can", sizes: [ { ml: "325 ml", price: 30 } ] },
+    ] },
+  { id: "id_mix_fanta", name: "Fanta", cat: "mixers", img: "img/fanta_can.jpg",
+    variants: [
+      { pack: "Can", sizes: [ { ml: "325 ml", price: 30 } ] },
+    ] },
+  // ---- Brandy Meridian (Thai) ----
+  { id: "id_brandy_meridian", name: "Brandy Meridian", cat: "spirits", subcat: "brandy", origin: "thai", img: "img/meridian.png",
+    variants: [
+      { pack: "Bottle", sizes: [ { ml: "350 ml", price: 700 }, { ml: "700 ml", price: 1000 } ] },
     ] },
 ];
