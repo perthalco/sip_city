@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+       <loc>https://sipycity.com/</loc>
+       <lastmod>2026-12-01T12:08:04+00:00</lastmod>
+       <priority>1.0000</priority>
+  </url>
+  <url>
+       <loc>https://sipycity.com/shop</loc>
+       <lastmod>2026-12-01T12:08:04+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://sipycity.com/shop?cat=wine</loc>
+       <lastmod>2026-12-01T12:08:04+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://sipycity.com/shop?cat=spirits</loc>
+       <lastmod>2026-12-01T12:08:04+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://sipycity.com/shop?cat=beer</loc>
+       <lastmod>2026-12-01T12:08:04+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://sipycity.com/shop?cat=sake-soju</loc>
+       <lastmod>2026-12-01T12:08:04+00:00</lastmod>
+       <priority>0.4096</priority>
+  </url>
+  <url>
+       <loc>https://sipycity.com/shop?cat=mixers</loc>
+       <lastmod>2026-12-01T12:08:04+00:00</lastmod>
+       <priority>0.4096</priority>
+  </url>
+</urlset>
