@@ -152,8 +152,8 @@ const PRODUCTS = [
   // ---- Beer San Miguel Light (imported) ----
   { id: "id_sanmig", name: "Beer San Mig Light", cat: "beer", origin: "intl", img: "img/sanmig.jpg",
     variants: [
-      { pack: "Can",    img: "img/sanmig.jpg",    sizes: [ { ml: "330 ml", price: 95 } ] },
-      { pack: "Bottle", img: "img/sanmig_big_bottle.png", sizes: [ { ml: "620 ml", price: 140 } ] },
+      { pack: "Small",    img: "img/sanmig.jpg",    sizes: [ { ml: "330 ml", price: 95 } ] },
+      { pack: "Big", img: "img/sanmig_big_bottle.png", sizes: [ { ml: "620 ml", price: 140 } ] },
     ] },
 
   // ---- Beer Heineken (imported) ----
