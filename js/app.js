@@ -281,15 +281,16 @@ function renderDrawer() {
       <button type="button" class="pill ${orderForm.pay === "Card" ? "pill--active" : ""}" data-pay="Card">💳 ${t("card")}</button>
     </div>
 
-    <div class="field"><label>${t("name")}</label>
+    <div class="field"><label>${t("name")} <span style="color:#f44336">*</span></label>
       <input id="ordName" placeholder="${t("name")}" value="${esc(orderForm.name)}"></div>
-    <div class="field"><label>${t("phone")}</label>
+    <div class="field"><label>${t("phone")} <span style="color:#f44336">*</span></label>
       <input id="ordPhone" placeholder="+66 …" value="${esc(orderForm.phone)}"></div>
-    <div class="field"><label>${t("deliveryAddress")}</label>
-      <textarea id="ordAddr" rows="2" placeholder="Hotel / condo / address">${esc(orderForm.addr)}</textarea></div>
+    <div class="field"><label>Google Map Link to Delivery Address <span style="color:#f44336">*</span></label>
+      <textarea id="ordAddr" rows="2" placeholder="Paste Google Maps link to your delivery address">${esc(orderForm.addr)}</textarea></div>
+    <div id="orderError" style="display:none;color:#f44336;font-size:0.85rem;margin:8px 0;"></div>
 
     <button class="btn btn--primary" id="orderBtn" type="button">${t("placeOrder")} · ${fmt(total)}</button>
-    <p class="order-note">The Order is Sent to The WhatsApp.</p>
+    <p class="order-note">All fields required. The Order is Sent to The WhatsApp.</p>
   `;
 
   /* events */
@@ -310,6 +311,22 @@ function renderDrawer() {
 /* ---------- place order (no backend → opens messenger) ---------- */
 function placeOrder() {
   orderForm = { ...orderForm, ...readForm() };
+
+  /* validate required fields */
+  const missing = [];
+  if (!orderForm.name.trim())  missing.push(t("name"));
+  if (!orderForm.phone.trim()) missing.push(t("phone"));
+  if (!orderForm.addr.trim())  missing.push("Google Map Link");
+  const errorEl = $("#orderError");
+  if (missing.length) {
+    if (errorEl) {
+      errorEl.textContent = "Please fill in: " + missing.join(", ");
+      errorEl.style.display = "block";
+    }
+    return;
+  }
+  if (errorEl) errorEl.style.display = "none";
+
   const items = cartItems();
   const sub   = cartSubtotal();
   const free  = sub >= CONFIG.FREE_DELIVERY_MIN;
@@ -320,7 +337,7 @@ function placeOrder() {
     items.map((p) => `• ${p.name} (${p.volume}) ×${p.qty} — ${fmt(p.price * p.qty)}`).join("\n") +
     `\n\nSubtotal: ${fmt(sub)}\nDelivery: ${free ? "free" : fmt(CONFIG.DELIVERY_FEE)}\nTotal: ${fmt(total)}` +
     `\nPayment: ${orderForm.pay}` +
-    `\n\nName: ${orderForm.name || "—"}\nPhone: ${orderForm.phone || "—"}\nAddress: ${orderForm.addr || "—"}`;
+    `\n\nName: ${orderForm.name || "—"}\nPhone: ${orderForm.phone || "—"}\nMap Link: ${orderForm.addr || "—"}`;
 
   const url = CONFIG.WHATSAPP_URL + (CONFIG.WHATSAPP_URL.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(text);
 
@@ -329,7 +346,7 @@ function placeOrder() {
   cart = {};
   saveCart();
   renderBadge();
-  orderForm = { pay: "Cash", contact: "WhatsApp", name: "", phone: "", addr: "" };
+  orderForm = { pay: "Cash", contact: "WhatsApp", name: "", phone: "", addr: "", comment: "" };
 
   $("#drawerBody").innerHTML = `
     <div class="cart-empty">✅<br/><strong>${t("orderSent")}</strong><br/>
